@@ -1,9 +1,15 @@
+let Luminosité = 0
+/**
+ */
 basic.forever(function () {
-    if (pins.analogReadPin(AnalogReadWritePin.P1) < 300) {
+    basic.showNumber(Luminosité)
+})
+basic.forever(function () {
+    Luminosité = input.lightLevel()
+    if (Luminosité < 60) {
         pins.digitalWritePin(DigitalPin.P2, 1)
-        basic.pause(3000)
-        pins.digitalWritePin(DigitalPin.P2, 0)
-    } else {
+    }
+    if (Luminosité > 60) {
         pins.digitalWritePin(DigitalPin.P2, 0)
     }
 })
